@@ -166,3 +166,13 @@ If you publish this fork, keep the docs aligned with its actual purpose:
 - DeepSeek direct, not OpenCode Go
 - Anthropic-compatible upstream, not OpenAI chat completions as the primary path
 - example startup files only, never personal workstation artifacts
+
+## Legal / Project Status Notice
+
+This repository is an unofficial, experimental derivative of `oc-go-cc` created for a specific compatibility workflow. It is not affiliated with, endorsed by, or supported by Anthropic, Claude Code, DeepSeek, or the upstream `oc-go-cc` project.
+
+`Claude`, `Anthropic`, `DeepSeek`, and other product names are trademarks or property of their respective owners. They are referenced here only to describe interoperability and compatibility behavior.
+
+This project may stop working at any time as upstream products, APIs, frontend behavior, or service policies change. It is provided on an "as is" basis, without warranty or guarantee of compatibility, compliance, or fitness for any particular purpose.
+
+Users are responsible for ensuring that their own use complies with the relevant product terms, policies, and applicable law.
