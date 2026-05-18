@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.example.oc-go-cc-deepseek-direct</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>/ABSOLUTE/PATH/TO/run-oc-go-cc.sh</string>
+  </array>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>WorkingDirectory</key>
+  <string>/ABSOLUTE/PATH/TO/oc-go-cc-deepseek-direct</string>
+
+  <key>StandardOutPath</key>
+  <string>/ABSOLUTE/PATH/TO/Logs/oc-go-cc-deepseek-direct.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/ABSOLUTE/PATH/TO/Logs/oc-go-cc-deepseek-direct.err.log</string>
+</dict>
+</plist>

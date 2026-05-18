@@ -1,0 +1,152 @@
+{
+  "api_key": "${DEEPSEEK_API_KEY}",
+  "host": "127.0.0.1",
+  "port": 4002,
+  "models": {
+    "default": {
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4-flash",
+      "anthropic_base_url": "https://api.deepseek.com/anthropic/v1/messages",
+      "api_key": "${DEEPSEEK_API_KEY}",
+      "use_anthropic_endpoint": true,
+      "temperature": 0.7,
+      "max_tokens": 8192,
+      "reasoning_effort": "high",
+      "thinking": {
+        "type": "enabled"
+      }
+    },
+    "fast": {
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4-flash",
+      "anthropic_base_url": "https://api.deepseek.com/anthropic/v1/messages",
+      "api_key": "${DEEPSEEK_API_KEY}",
+      "use_anthropic_endpoint": true,
+      "temperature": 0.7,
+      "max_tokens": 8192,
+      "reasoning_effort": "high",
+      "thinking": {
+        "type": "enabled"
+      }
+    },
+    "background": {
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4-flash",
+      "anthropic_base_url": "https://api.deepseek.com/anthropic/v1/messages",
+      "api_key": "${DEEPSEEK_API_KEY}",
+      "use_anthropic_endpoint": true,
+      "temperature": 0.7,
+      "max_tokens": 8192,
+      "reasoning_effort": "high",
+      "thinking": {
+        "type": "enabled"
+      }
+    },
+    "think": {
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4-flash",
+      "anthropic_base_url": "https://api.deepseek.com/anthropic/v1/messages",
+      "api_key": "${DEEPSEEK_API_KEY}",
+      "use_anthropic_endpoint": true,
+      "temperature": 0.7,
+      "max_tokens": 8192,
+      "reasoning_effort": "high",
+      "thinking": {
+        "type": "enabled"
+      }
+    },
+    "complex": {
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4-flash",
+      "anthropic_base_url": "https://api.deepseek.com/anthropic/v1/messages",
+      "api_key": "${DEEPSEEK_API_KEY}",
+      "use_anthropic_endpoint": true,
+      "temperature": 0.7,
+      "max_tokens": 8192,
+      "reasoning_effort": "high",
+      "thinking": {
+        "type": "enabled"
+      }
+    },
+    "long_context": {
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4-flash",
+      "anthropic_base_url": "https://api.deepseek.com/anthropic/v1/messages",
+      "api_key": "${DEEPSEEK_API_KEY}",
+      "use_anthropic_endpoint": true,
+      "temperature": 0.7,
+      "max_tokens": 8192,
+      "context_threshold": 900000,
+      "reasoning_effort": "high",
+      "thinking": {
+        "type": "enabled"
+      }
+    },
+    "sonnet": {
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4-flash",
+      "anthropic_base_url": "https://api.deepseek.com/anthropic/v1/messages",
+      "api_key": "${DEEPSEEK_API_KEY}",
+      "use_anthropic_endpoint": true,
+      "temperature": 0.7,
+      "max_tokens": 8192,
+      "reasoning_effort": "high",
+      "thinking": {
+        "type": "enabled"
+      }
+    },
+    "haiku": {
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4-flash",
+      "anthropic_base_url": "https://api.deepseek.com/anthropic/v1/messages",
+      "api_key": "${DEEPSEEK_API_KEY}",
+      "use_anthropic_endpoint": true,
+      "temperature": 0.7,
+      "max_tokens": 8192,
+      "reasoning_effort": "high",
+      "thinking": {
+        "type": "enabled"
+      }
+    },
+    "opus": {
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4-pro",
+      "anthropic_base_url": "https://api.deepseek.com/anthropic/v1/messages",
+      "api_key": "${DEEPSEEK_API_KEY}",
+      "use_anthropic_endpoint": true,
+      "temperature": 0.7,
+      "max_tokens": 8192,
+      "reasoning_effort": "max",
+      "thinking": {
+        "type": "enabled"
+      }
+    }
+  },
+  "fallbacks": {
+    "default": [],
+    "sonnet": [],
+    "haiku": [],
+    "opus": [
+      {
+        "provider": "opencode-go",
+        "model_id": "deepseek-v4-flash",
+        "anthropic_base_url": "https://api.deepseek.com/anthropic/v1/messages",
+        "api_key": "${DEEPSEEK_API_KEY}",
+        "use_anthropic_endpoint": true,
+        "reasoning_effort": "high",
+        "thinking": {
+          "type": "enabled"
+        }
+      }
+    ]
+  },
+  "opencode_go": {
+    "base_url": "https://opencode.ai/zen/go/v1/chat/completions",
+    "anthropic_base_url": "https://api.deepseek.com/anthropic/v1/messages",
+    "timeout_ms": 300000
+  },
+  "logging": {
+    "level": "info",
+    "requests": false
+  }
+}
