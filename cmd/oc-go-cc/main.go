@@ -24,10 +24,10 @@ var version = "dev"
 func main() {
 	rootCmd := &cobra.Command{
 		Use:   appName,
-		Short: "Proxy Claude Code requests to OpenCode Go API",
-		Long: `oc-go-cc is a CLI proxy tool that allows you to use your OpenCode Go
-subscription with Claude Code. It intercepts Claude Code's Anthropic API requests,
-transforms them to OpenAI format, and forwards them to OpenCode Go.
+		Short: "Proxy Claude Code requests to a DeepSeek-compatible backend",
+		Long: `oc-go-cc is a CLI proxy tool for Claude Code compatibility workflows.
+It intercepts Claude Code's Anthropic API requests, preserves Claude-facing model
+aliases, and forwards them to a configured upstream backend.
 
 Configuration is stored at ~/.config/oc-go-cc/config.json`,
 		Version: version,
@@ -220,7 +220,7 @@ func initCmd() *cobra.Command {
 			}
 
 			fmt.Printf("Created default config at %s\n", configPath)
-			fmt.Println("Edit the file and add your OpenCode Go API key.")
+			fmt.Println("Edit the file and provide the required upstream API key configuration.")
 			return nil
 		},
 	}
@@ -262,9 +262,9 @@ func validateCmd() *cobra.Command {
 func modelsCmd() *cobra.Command {
 	return &cobra.Command{
 		Use:   "models",
-		Short: "List available OpenCode Go models",
+		Short: "List model IDs commonly used with this proxy",
 		Run: func(cmd *cobra.Command, args []string) {
-			fmt.Println("Available OpenCode Go models:")
+			fmt.Println("Available model IDs:")
 			fmt.Println()
 			fmt.Println("  Model ID           Endpoint Type")
 			fmt.Println("  ─────────────────────────────────────────")

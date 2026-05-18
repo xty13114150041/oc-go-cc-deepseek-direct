@@ -309,14 +309,15 @@ jobs:
                   1. Initialize configuration:
                      oc-go-cc init
 
-                  2. Set your OpenCode Go API key:
-                     export OC_GO_CC_API_KEY=sk-opencode-your-key
+                  2. Copy the example config:
+                     cp config.example.deepseek-direct.json ~/.config/oc-go-cc/config.json
 
                   3. Start the proxy:
-                     oc-go-cc serve
+                     export DEEPSEEK_API_KEY=your-deepseek-key
+                     oc-go-cc serve --config ~/.config/oc-go-cc/config.json
 
                   4. Configure Claude Code:
-                     export ANTHROPIC_BASE_URL=http://127.0.0.1:3456
+                     export ANTHROPIC_BASE_URL=http://127.0.0.1:4002
                      export ANTHROPIC_AUTH_TOKEN=unused
 
                   5. Run Claude Code:
