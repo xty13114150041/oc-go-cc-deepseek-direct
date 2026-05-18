@@ -159,33 +159,39 @@ jobs:
               USER_CONTENT="${USER_CONTENT:0:MAX_CHARS}\n\n[...truncated for length...]"
             fi
 
-            RESPONSE=$(curl -s -L -X POST "https://openrouter.ai/api/v1/chat/completions" \
-              -H "Authorization: Bearer ${OPENROUTER_API_KEY}" \
-              -H "Content-Type: application/json" \
-              -d "$(jq -n \
-                --arg prompt "$PROMPT" \
-                --arg user "$USER_CONTENT" \
-                --arg model "$MODEL" \
-                --arg temp "$TEMP" \
-                --arg tokens "$TOKENS" \
-                '{
-                  model: $model,
-                  messages: [
-                    {role: "system", content: $prompt},
-                    {role: "user", content: $user}
-                  ],
-                  temperature: ($temp | tonumber),
-                  max_tokens: ($tokens | tonumber)
-                }' \
-              )" \
-            )
+            if [ -n "$OPENROUTER_API_KEY" ]; then
+              RESPONSE=$(curl -s -L -X POST "https://openrouter.ai/api/v1/chat/completions" \
+                -H "Authorization: Bearer ${OPENROUTER_API_KEY}" \
+                -H "Content-Type: application/json" \
+                -d "$(jq -n \
+                  --arg prompt "$PROMPT" \
+                  --arg user "$USER_CONTENT" \
+                  --arg model "$MODEL" \
+                  --arg temp "$TEMP" \
+                  --arg tokens "$TOKENS" \
+                  '{
+                    model: $model,
+                    messages: [
+                      {role: "system", content: $prompt},
+                      {role: "user", content: $user}
+                    ],
+                    temperature: ($temp | tonumber),
+                    max_tokens: ($tokens | tonumber)
+                  }' \
+                )" \
+              )
 
-            CHANGELOG=$(echo "$RESPONSE" | jq -r '.choices[0].message.content // empty')
+              CHANGELOG=$(echo "$RESPONSE" | jq -r '.choices[0].message.content // empty')
+            else
+              echo "OPENROUTER_API_KEY is not set, using commit list fallback"
+              RESPONSE=""
+              CHANGELOG=""
+            fi
 
             if [ -z "$CHANGELOG" ] || [ "$CHANGELOG" = "null" ]; then
               echo "Warning: AI changelog generation failed, using commit list instead" >&2
-              echo "API response: $RESPONSE" >&2
-              CHANGELOG="## Commits\n\n$(git log \"${PREVIOUS_TAG}..HEAD\" --pretty=format:'- %s')"
+              [ -n "$RESPONSE" ] && echo "API response: $RESPONSE" >&2
+              CHANGELOG="## Commits\n\n$(git log "${PREVIOUS_TAG}..HEAD" --pretty=format:'- %s')"
             fi
           else
             echo "No previous tag found, using commit list"
